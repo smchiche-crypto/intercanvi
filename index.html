@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Intercanvi – Plataforma local de intercambio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --verde: #1f9d55;
+      --verde-oscuro: #167542;
+      --gris-claro: #f5f5f5;
+      --gris: #555;
+      --negro: #222;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--negro);
+      background: #ffffff;
+      line-height: 1.6;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 8vw;
+      border-bottom: 1px solid #eee;
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 10;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: var(--verde-oscuro);
+      letter-spacing: 0.03em;
+    }
+    nav a {
+      margin-left: 1.5rem;
+      text-decoration: none;
+      color: var(--gris);
+      font-size: 0.95rem;
+    }
+    nav a:hover { color: var(--verde-oscuro); }
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.4rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--verde);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--verde-oscuro); }
+    .btn-outline {
+      border: 1px solid var(--verde);
+      color: var(--verde-oscuro);
+      background: transparent;
+    }
+    .btn-outline:hover {
+      background: var(--verde);
+      color: #fff;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 3rem;
+      padding: 4rem 8vw 3rem;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 3vw + 1rem, 3.2rem);
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--gris);
+      margin-bottom: 1.5rem;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.8rem;
+      border-radius: 999px;
+      background: #e6f7ec;
+      color: var(--verde-oscuro);
+      font-size: 0.8rem;
+      margin-bottom: 0.8rem;
+    }
+    .hero-tag span {
+      font-size: 1.1rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+    .hero-note {
+      font-size: 0.85rem;
+      color: var(--gris);
+    }
+    .hero-img {
+      background: linear-gradient(135deg, #e6f7ec, #fdf6e3);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.06);
+    }
+    .hero-img h2 {
+      font-size: 1.1rem;
+      margin-bottom: 0.3rem;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      font-size: 0.9rem;
+    }
+    .stat-card {
+      background: #fff;
+      border-radius: 0.9rem;
+      padding: 0.8rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--gris);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.2rem;
+    }
+    .stat-value {
+      font-weight: 700;
+      color: var(--verde-oscuro);
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.8rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--gris);
+    }
+    section {
+      padding: 3rem 8vw;
+    }
+    .section-title {
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+    }
+    .section-subtitle {
+      color: var(--gris);
+      font-size: 0.98rem;
+      margin-bottom: 2rem;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+    .step {
+      background: var(--gris-claro);
+      border-radius: 1rem;
+      padding: 1.3rem;
+    }
+    .step-number {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 999px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--verde-oscuro);
+      margin-bottom: 0.6rem;
+    }
+    .step h3 {
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+    }
+    .step p {
+      font-size: 0.9rem;
+      color: var(--gris);
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      border-radius: 1rem;
+      border: 1px solid #eee;
+      padding: 1.2rem;
+    }
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+    }
+    .card p {
+      font-size: 0.9rem;
+      color: var(--gris);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: #e6f7ec;
+      color: var(--verde-oscuro);
+      margin-bottom: 0.4rem;
+    }
+    .cta {
+      text-align: center;
+      background: #0f172a;
+      color: #fff;
+      border-radius: 1.5rem;
+      padding: 2.5rem 1.5rem;
+    }
+    .cta h2 {
+      font-size: 1.7rem;
+      margin-bottom: 0.6rem;
+    }
+    .cta p {
+      font-size: 0.98rem;
+      color: #cbd5f5;
+      margin-bottom: 1.5rem;
+    }
+    footer {
+      padding: 1.5rem 8vw 2rem;
+      font-size: 0.8rem;
+      color: var(--gris);
+      border-top: 1px solid #eee;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+    footer a {
+      color: var(--gris);
+      text-decoration: none;
+      margin-left: 1rem;
+    }
+    footer a:hover { color: var(--verde-oscuro); }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 3rem;
+      }
+      .hero-img { order: -1; }
+      .steps, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      header { padding-inline: 5vw; }
+      section { padding-inline: 5vw; }
+      footer { padding-inline: 5vw; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Intercanvi</div>
+    <nav>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#categorias">Categorías</a>
+      <a href="#beneficios">Beneficios</a>
+      <a href="#cta" class="btn btn-outline">Entrar</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="hero-tag">
+          <span>♻️</span> Plataforma local de intercambio
+        </div>
+        <h1>Intercambia juguetes y ropa, sin gastar más y sin generar residuos.</h1>
+        <p>
+          Intercanvi es una plataforma local para dar una segunda vida a juguetes, ropa y otros objetos.
+          Publica lo que ya no usas, encuentra lo que necesitas y fomenta la economía circular en tu barrio.
+        </p>
+        <div class="hero-actions">
+          <a href="#cta" class="btn btn-primary">Crear mi cuenta gratis</a>
+          <a href="#como-funciona" class="btn btn-outline">Ver cómo funciona</a>
+        </div>
+        <p class="hero-note">
+          Sin pagos entre usuarios · Intercambios seguros y verificados · Pensado para familias y comunidades locales
+        </p>
+      </div>
+
+      <aside class="hero-img">
+        <div>
+          <h2>Impacto en tu comunidad</h2>
+          <p style="font-size:0.9rem; color:#555;">
+            Cada intercambio es un objeto menos en la basura y un recurso más aprovechado.
+          </p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card">
+            <div class="stat-label">Objetos intercambiados</div>
+            <div class="stat-value">+1.200</div>
+            <div style="font-size:0.8rem; color:#777;">Juguetes, ropa infantil, libros y más.</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">CO₂ evitado</div>
+            <div class="stat-value">+800 kg</div>
+            <div style="font-size:0.8rem; color:#777;">Reutilizando en lugar de comprar nuevo.</div>
+          </div>
+        </div>
+        <div class="pill">
+          ✅ Intercambios cercanos
+          <span style="font-size:1.1rem;">📍</span>
+          <span>El Vendrell y alrededores</span>
+        </div>
+      </aside>
+    </section>
+
+    <section id="como-funciona">
+      <h2 class="section-title">Cómo funciona Intercanvi</h2>
+      <p class="section-subtitle">
+        En tres pasos puedes empezar a intercambiar juguetes, ropa y otros objetos con personas de tu zona.
+      </p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>Crea tu perfil local</h3>
+          <p>
+            Regístrate con tu correo y selecciona tu zona. Así priorizamos los intercambios cercanos y fáciles de coordinar.
+          </p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>Publica lo que ya no usas</h3>
+          <p>
+            Sube fotos de juguetes, ropa u otros objetos, añade una breve descripción y marca el estado del producto.
+          </p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>Intercambia de forma segura</h3>
+          <p>
+            Chatea dentro de la plataforma, acuerda el punto de encuentro y valora la experiencia para generar confianza.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="categorias">
+      <h2 class="section-title">Categorías principales</h2>
+      <p class="section-subtitle">
+        Pensado especialmente para familias, pero abierto a cualquier persona que quiera consumir de forma más responsable.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="badge">Juguetes</div>
+          <h3>Juguetes y juegos</h3>
+          <p>
+            Puzzles, construcciones, muñecos, juegos de mesa, bicicletas infantiles… todo lo que tus peques ya no usan
+            puede hacer feliz a otra familia.
+          </p>
+        </div>
+        <div class="card">
+          <div class="badge">Ropa</div>
+          <h3>Ropa y calzado</h3>
+          <p>
+            Ropa infantil, premamá y prendas en buen estado que se han quedado pequeñas o ya no encajan con tu estilo.
+          </p>
+        </div>
+        <div class="card">
+          <div class="badge">Otros</div>
+          <h3>Libros y más</h3>
+          <p>
+            Cuentos, libros de texto, material escolar, accesorios para bebés y otros objetos que merecen una segunda vida.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="beneficios">
+      <h2 class="section-title">Beneficios de la economía circular local</h2>
+      <p class="section-subtitle">
+        Intercanvi conecta a personas que quieren ahorrar, cuidar el planeta y fortalecer la comunidad.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Ahorro económico</h3>
+          <p>
+            Reduce tus gastos en juguetes y ropa, especialmente en etapas de crecimiento rápido, intercambiando en lugar de comprar.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Menos residuos</h3>
+          <p>
+            Alargar la vida útil de los objetos disminuye la cantidad de residuos y la demanda de nuevos productos.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Comunidad más unida</h3>
+          <p>
+            Conoce a tus vecinas y vecinos, comparte recursos y crea una red de apoyo basada en la confianza y la colaboración.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="cta">
+      <div class="cta">
+        <h2>Empieza a intercambiar hoy mismo</h2>
+        <p>
+          Crea tu cuenta en menos de dos minutos y descubre todo lo que tu comunidad puede ofrecerte sin gastar más.
+        </p>
+        <a href="#" class="btn btn-primary">Registrarme gratis</a>
+        <p style="margin-top:0.8rem; font-size:0.8rem;">
+          Próximamente disponible como app móvil · Intercanvi – El Vendrell, Catalunya
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>© <span id="year"></span> Intercanvi. Economía circular local.</div>
+    <div>
+      <a href="#">Contacto</a>
+      <a href="#">Términos</a>
+      <a href="#">Privacidad</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
